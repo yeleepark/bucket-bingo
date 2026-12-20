@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import styles from "./Nav.module.css";
 
 const ITEMS = [
   {
@@ -29,25 +28,33 @@ const ITEMS = [
   },
 ] as const;
 
-/** ≤767: 하단 탭 3개 / ≥768: 상단 메뉴(로고 + 링크). CSS 미디어쿼리로 전환. */
+/** ≤767: 하단 탭 3개 / ≥768: 상단 메뉴(로고 + 링크). md 브레이크포인트에서 전환. */
 export function Nav() {
   const pathname = usePathname();
   const isOn = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <nav className={styles.nav} aria-label="주요 메뉴">
-      <Link href="/" className={styles.logo} aria-label="백빙고 홈">
+    <nav className="fixed inset-x-0 bottom-0 z-50 flex border-t-3 border-double border-ink bg-paper md:static md:mx-8 md:items-center md:gap-1.5 md:border-t-0 md:border-b md:border-solid md:py-3 lg:mx-10" aria-label="주요 메뉴">
+      <Link
+        href="/"
+        className="mr-[22px] hidden font-display text-[30px] leading-none md:block"
+        aria-label="백빙고 홈"
+      >
         백빙고
       </Link>
       {ITEMS.map((it) => (
         <Link
           key={it.href}
           href={it.href}
-          className={`${styles.item} ${isOn(it.href) ? styles.on : ""}`}
+          className={`flex min-h-[58px] flex-1 flex-col items-center justify-center gap-0.5 pb-1.5 text-[12px] md:min-h-0 md:flex-none md:flex-row md:rounded-base md:px-3.5 md:py-2 md:text-[15px] ${
+            isOn(it.href)
+              ? "bg-ink font-extrabold text-paper"
+              : "font-semibold text-ink-2 hover:bg-stone hover:text-ink"
+          }`}
           aria-current={isOn(it.href) ? "page" : undefined}
         >
           <svg
-            className={styles.icon}
+            className="md:hidden"
             width="22"
             height="22"
             viewBox="0 0 24 24"
