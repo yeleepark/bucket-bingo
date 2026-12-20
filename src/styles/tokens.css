@@ -1,31 +1,47 @@
-/* 디자인 토큰. 색·간격·서체는 이 파일에서만 정의한다. */
-:root {
-  /* 색 */
-  --paper: #ece9e0;
-  --stone: #d5d1c6;
-  --khaki: #a9a497;
-  --brown: #8b8174;
-  --ink: #383632;
-  --ink-2: #4f493f;
-  --ink-3: #6b6458;
+/* 디자인 토큰. 색·서체·모서리·모션은 이 파일에서만 정의한다. (Tailwind v4 @theme) */
+@theme {
+  /* 기본 팔레트와 그림자를 비워 토큰 외의 색·입체 효과를 쓸 수 없게 한다 */
+  --color-*: initial;
+  --shadow-*: initial;
 
-  /* 서체 (변수는 layout.tsx의 next/font에서 주입) */
+  --color-paper: #ece9e0;
+  --color-stone: #d5d1c6;
+  --color-khaki: #a9a497;
+  --color-brown: #8b8174;
+  --color-ink: #383632;
+  --color-ink-2: #4f493f;
+  --color-ink-3: #6b6458;
+
+  --radius-*: initial;
+  --radius-base: 2px;
+
+  --ease-retro: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --container-page: 1280px;
+}
+
+/* 서체 변수는 layout.tsx의 next/font에서 주입 */
+@theme inline {
   --font-display: var(--font-gasoek), "Black Han Sans", var(--font-pretendard), sans-serif;
   --font-sans: var(--font-pretendard), Pretendard, "Noto Sans KR", sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
 
-  /* 모서리·테두리 (그림자 없음) */
-  --radius: 2px;
-  --bw-1: 1px;
-  --bw-2: 2px;
-  --bw-3: 3px;
+/* 날짜·번호·메타 표기 */
+@utility meta {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
 
-  /* 모션 */
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* 레이아웃 */
-  --page-max: 1280px;
-  --page-pad: 20px;
-  --bp-tablet: 768px;
-  --bp-desktop: 1024px;
+/* 도트 질감: 빈 칸·사진 슬롯에만 사용. 값은 도트 간격(px) */
+@utility halftone-* {
+  background:
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--color-ink) 40%, transparent) 1px,
+        transparent 1.3px
+      )
+      0 0 / calc(--value(integer) * 1px) calc(--value(integer) * 1px),
+    var(--color-stone);
 }
