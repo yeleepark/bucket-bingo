@@ -1,0 +1,20 @@
+.mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 var(--page-pad);
+  padding: 14px 0 8px;
+  border-bottom: var(--bw-3) double var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+
+@media (min-width: 768px) {
+  .mast { margin: 0 32px; }
+}
+
+@media (min-width: 1024px) {
+  .mast { margin: 0 40px; }
+}
